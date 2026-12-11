@@ -10,7 +10,11 @@ def get_estimated_price(location,sqft,bhk,bath):
     try:
         loc_index = __data_columns.index(location.lower())
     except:
-        loc_index = -1
+        # The training notebook groups rare and unseen locations into "other".
+        try:
+            loc_index = __data_columns.index('other')
+        except ValueError:
+            loc_index = -1
 
     x = np.zeros(len(__data_columns))
     x[0] = sqft
